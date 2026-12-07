@@ -181,7 +181,7 @@ const CATEGORY_SEEDS: CategorySeed[] = [
       },
       {
         title: "The Limestone Atrium Residence",
-        subtitle: "Double-Height Volume & Staircase Lift Ready",
+        subtitle: "Double-Height Architectural Volume",
         scope: "Complete Turnkey Villa Interior",
         image: "/images/project-residential.jpg",
         description:
@@ -221,13 +221,13 @@ const CATEGORY_SEEDS: CategorySeed[] = [
           "Durable, moisture-resistant WPC doors and architectural timber paneling crafted for timeless first impressions.",
       },
       {
-        title: "Duplex Villa Staircase & Lift Core",
-        subtitle: "Limestone Treads & Integrated Home Lift",
-        scope: "Staircase Detailing & Staircase Lift",
+        title: "Duplex Villa Limestone Staircase",
+        subtitle: "Limestone Treads & Oak Handrails",
+        scope: "Staircase Detailing & Atrium Design",
         image: "/images/project-residential.jpg",
         objectPosition: "left center",
         description:
-          "Sculptural vertical circulation combining architectural stone steps with discreet residential staircase lift integration.",
+          "Sculptural vertical circulation combining architectural stone steps, warm oak handrails, and expansive natural daylight.",
       },
       {
         title: "Serene Courtyard Living Pavilion",
@@ -724,10 +724,10 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: "08",
-    title: "Pooja Room & Staircase Lift Solutions",
+    title: "Pooja Room & Custom Interior Solutions",
     summary:
-      "Bespoke carved teakwood pooja rooms and seamlessly integrated residential staircase lifts engineered for modern Indian homes.",
-    deliverables: "Custom Pooja Units, Teak Jali & Staircase Lift Integration",
+      "Bespoke carved teakwood pooja rooms, CNC jali panels, and made-to-measure interior joinery crafted for modern Indian homes.",
+    deliverables: "Custom Pooja Units, Teak Jali & Bespoke Millwork",
   },
 ];
 

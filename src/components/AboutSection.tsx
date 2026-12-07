@@ -16,7 +16,6 @@ const SPECIALTIES = [
   "Loft Covering",
   "WPC Door",
   "False Ceiling",
-  "Staircase Lift",
 ];
 
 export default function AboutSection() {
