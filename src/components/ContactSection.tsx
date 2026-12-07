@@ -11,6 +11,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface FormState {
   fullName: string;
@@ -96,7 +97,7 @@ export default function ContactSection() {
       <div className="editorial-container">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Studio Contact Details */}
-          <div className="lg:col-span-5">
+          <ScrollReveal className="lg:col-span-5">
             <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-bronze">
               <span className="inline-block h-[1px] w-8 bg-bronze" />
               <span>Project Enquiry</span>
@@ -185,10 +186,10 @@ export default function ContactSection() {
                 </div>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Validated Enquiry Form */}
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.12} className="lg:col-span-7">
             <div className="border border-charcoal/12 bg-[#FAF8F4] p-7 sm:p-10 lg:p-12">
               {status === "success" ? (
                 <div
@@ -404,7 +405,7 @@ export default function ContactSection() {
                 </form>
               )}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

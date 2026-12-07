@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://instagram.com" },
@@ -16,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="bg-matte text-ivory">
       <div className="editorial-container py-16 sm:py-20">
-        <div className="grid grid-cols-1 gap-12 border-b border-ivory/12 pb-14 lg:grid-cols-12">
+        <ScrollReveal className="grid grid-cols-1 gap-12 border-b border-ivory/12 pb-14 lg:grid-cols-12">
           {/* Brand Column with Original Logo */}
           <div className="lg:col-span-5">
             <Link href="#home" className="inline-block">
@@ -111,7 +112,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Bottom Copyright Bar */}
         <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs font-light text-stone sm:flex-row sm:items-center">

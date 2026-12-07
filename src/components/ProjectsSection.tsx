@@ -15,6 +15,7 @@ import {
   PROJECT_CATEGORIES,
   type ProjectCategory,
 } from "@/data/site";
+import ScrollReveal from "@/components/ScrollReveal";
 
 /**
  * Responsive Hierarchical Editorial Grid layout pattern (repeats cleanly for any count):
@@ -149,7 +150,7 @@ export default function ProjectsSection() {
     >
       <div className="editorial-container">
         {/* Section Header */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+        <ScrollReveal className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-bronze">
               <span className="inline-block h-[1px] w-8 bg-bronze" />
@@ -167,7 +168,7 @@ export default function ProjectsSection() {
               environments — click any image to browse in full view.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Category Filter Bar */}
         <div
@@ -208,8 +209,16 @@ export default function ProjectsSection() {
             const isHeroTile = index % 11 === 0;
 
             return (
-              <article
+              <motion.article
                 key={project.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.7,
+                  delay: (index % 3) * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={`group flex flex-col ${gridSpan}`}
               >
                 <button
@@ -262,7 +271,7 @@ export default function ProjectsSection() {
                     </p>
                   </div>
                 </button>
-              </article>
+              </motion.article>
             );
           })}
         </div>
