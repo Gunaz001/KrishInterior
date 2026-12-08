@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.krishinterior.in"),
+  metadataBase: new URL("https://krishinteriors.in"),
   title: {
     default: "KRISH INTERIOR & DESIGNER | Luxury Interior Design & Modular Kitchens in Chennai",
     template: "%s | KRISH INTERIOR & DESIGNER",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.krishinterior.in",
+    url: "https://krishinteriors.in",
     siteName: "KRISH INTERIOR & DESIGNER",
     title: "KRISH INTERIOR & DESIGNER | Spaces That Inspire. Designs That Belong.",
     description:
