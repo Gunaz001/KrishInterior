@@ -17,84 +17,71 @@ import {
 } from "@/data/site";
 import ScrollReveal from "@/components/ScrollReveal";
 
+type Tile = { span: string; aspect: string; hero: boolean };
+
 /**
- * Responsive Hierarchical Editorial Grid layout pattern (repeats cleanly for any count):
- * - Index 0: Lead hero tile (8 cols, 2 rows on desktop)
- * - Index 1, 2: Stacked secondary tiles beside hero (4 cols each on desktop)
- * - Index 3, 4: Editorial duo (6 cols each)
- * - Index 5, 6, 7: Architectural trio (4 cols each)
- * - Index 8, 9: Asymmetric feature pair (7 cols + 5 cols)
- * - Index 10+: Balanced duo (6 cols each)
+ * Gap-free hierarchical layout for any item count.
+ * Desktop (12 cols) rows cycle: hero(8 + 4/4 stacked) -> duo(6/6) -> trio(4/4/4) -> pair(7/5)
+ * When fewer items remain than a row needs, a smaller row fills the full width.
+ * Mobile (2 cols): first tile spans both columns when the total is odd, so no cell is left empty.
  */
-function getHierarchicalClasses(index: number): {
-  gridSpan: string;
-  aspect: string;
-} {
-  const slot = index % 11;
-  switch (slot) {
-    case 0:
-      return {
-        gridSpan: "md:col-span-2 lg:col-span-8 lg:row-span-2",
-        aspect: "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[540px]",
-      };
-    case 1:
-    case 2:
-      return {
-        gridSpan: "md:col-span-1 lg:col-span-4",
-        aspect: "aspect-[4/3] lg:aspect-[16/11]",
-      };
-    case 3:
-    case 4:
-      return {
-        gridSpan: "md:col-span-1 lg:col-span-6",
-        aspect: "aspect-[16/10]",
-      };
-    case 5:
-    case 6:
-    case 7:
-      return {
-        gridSpan: "md:col-span-1 lg:col-span-4",
-        aspect: "aspect-[4/3]",
-      };
-    case 8:
-      return {
-        gridSpan: "md:col-span-2 lg:col-span-7",
-        aspect: "aspect-[16/10]",
-      };
-    case 9:
-      return {
-        gridSpan: "md:col-span-1 lg:col-span-5",
-        aspect: "aspect-[4/3] lg:aspect-[5/4]",
-      };
-    default:
-      return {
-        gridSpan: "md:col-span-1 lg:col-span-6",
-        aspect: "aspect-[16/10]",
-      };
+function buildLayout(total: number): Tile[] {
+  const tiles: Tile[] = [];
+  const cycle = ["hero", "duo", "trio", "pair"] as const;
+  let i = 0;
+  let c = 0;
+  const push = (span: string, aspect: string, hero = false) =>
+    tiles.push({ span, aspect, hero });
+  while (i < total) {
+    const left = total - i;
+    let row: string = cycle[c % cycle.length];
+    if (row === "hero" && left < 3) row = left === 2 ? "duo" : "single";
+    if (row === "trio" && left < 3) row = left === 2 ? "duo" : "single";
+    if ((row === "duo" || row === "pair") && left < 2) row = "single";
+    if (row === "hero") {
+      push("lg:col-span-8 lg:row-span-2", "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[540px]", true);
+      push("lg:col-span-4", "aspect-[4/3] lg:aspect-[16/11]");
+      push("lg:col-span-4", "aspect-[4/3] lg:aspect-[16/11]");
+      i += 3;
+    } else if (row === "duo") {
+      push("lg:col-span-6", "aspect-[4/3] lg:aspect-[16/10]");
+      push("lg:col-span-6", "aspect-[4/3] lg:aspect-[16/10]");
+      i += 2;
+    } else if (row === "trio") {
+      for (let k = 0; k < 3; k++) push("lg:col-span-4", "aspect-[4/3]");
+      i += 3;
+    } else if (row === "pair") {
+      push("lg:col-span-7", "aspect-[4/3] lg:aspect-[16/10]");
+      push("lg:col-span-5", "aspect-[4/3] lg:aspect-[5/4]");
+      i += 2;
+    } else {
+      push("lg:col-span-12", "aspect-[4/3] lg:aspect-[21/9]");
+      i += 1;
+    }
+    c++;
   }
+  return tiles.map((t, idx) => ({
+    ...t,
+    span:
+      (total % 2 === 1 && idx === 0 ? "col-span-2 " : "col-span-1 ") + t.span,
+  }));
 }
 
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") {
-      // Curated 12-item Indian luxury highlight across all categories
-      const categories = PROJECT_CATEGORIES.filter((c) => c !== "All");
-      const picks: typeof FEATURED_PROJECTS = [];
-      for (let round = 0; round < 2; round++) {
-        for (const cat of categories) {
-          const match = FEATURED_PROJECTS.filter((p) => p.category === cat)[
-            round
-          ];
-          if (match) picks.push(match);
-        }
-      }
-      return picks;
-    }
-    return FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === "All"
+        ? FEATURED_PROJECTS
+        : FEATURED_PROJECTS.filter((p) => p.category === activeCategory),
+    [activeCategory]
+  );
+  const layout = useMemo(
+    () => buildLayout(filteredProjects.length),
+    [filteredProjects.length]
+  );
 
   const selectedProject =
     selectedIndex !== null ? filteredProjects[selectedIndex] ?? null : null;
@@ -202,11 +189,10 @@ export default function ProjectsSection() {
           </span>
         </div>
 
-        {/* Responsive Hierarchical Editorial Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-7">
+        {/* Responsive Hierarchical Editorial Grid (2-col gallery on mobile, 12-col hierarchical on desktop) */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-12 lg:gap-7">
           {filteredProjects.map((project, index) => {
-            const { gridSpan, aspect } = getHierarchicalClasses(index);
-            const isHeroTile = index % 11 === 0;
+            const { span: gridSpan, aspect, hero: isHeroTile } = layout[index];
 
             return (
               <motion.article
@@ -225,7 +211,7 @@ export default function ProjectsSection() {
                   type="button"
                   onClick={() => setSelectedIndex(index)}
                   aria-label={`Preview ${project.title}`}
-                  className={`relative w-full overflow-hidden bg-sand/40 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${aspect}`}
+                  className={`relative w-full overflow-hidden rounded-[10px] bg-sand/40 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${aspect}`}
                 >
                   <Image
                     src={project.image}
@@ -253,20 +239,20 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Hierarchical Caption Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-sand">
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 lg:p-6">
+                    <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-sand sm:text-[10px] sm:tracking-[0.22em]">
                       {project.category}
                     </p>
                     <h3
-                      className={`mt-1 font-display font-light text-ivory ${
+                      className={`mt-0.5 font-display font-light leading-snug text-ivory sm:mt-1 ${
                         isHeroTile
-                          ? "text-2xl sm:text-4xl"
-                          : "text-xl sm:text-2xl"
+                          ? "text-xl sm:text-3xl lg:text-4xl"
+                          : "text-sm sm:text-xl lg:text-2xl"
                       }`}
                     >
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-xs font-light text-ivory/80 sm:text-sm">
+                    <p className="mt-0.5 hidden text-xs font-light text-ivory/80 sm:block sm:text-sm">
                       {project.subtitle}
                     </p>
                   </div>
@@ -312,7 +298,7 @@ export default function ProjectsSection() {
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden bg-ivory text-charcoal shadow-2xl"
+              className="relative flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[10px] bg-ivory text-charcoal shadow-2xl"
             >
               {/* Top Bar: Counter + Close */}
               <div className="flex items-center justify-between border-b border-charcoal/10 bg-ivory px-4 py-3 sm:px-6">

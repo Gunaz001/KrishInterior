@@ -67,7 +67,7 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Editorial Left Column: Architectural Photography */}
           <div className="lg:col-span-5">
-            <div className="about-image-mask relative aspect-[3/4] w-full overflow-hidden bg-sand/30">
+            <div className="about-image-mask relative aspect-[3/4] w-full overflow-hidden rounded-[10px] bg-sand/30">
               <Image
                 src="/images/about-studio.jpg"
                 alt="Curated residential dining and living transition with fluted walnut and travertine"

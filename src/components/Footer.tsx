@@ -61,7 +61,19 @@ export default function Footer() {
               Studio Contact
             </p>
             <div className="mt-5 space-y-3 text-sm font-light text-ivory/80">
-              <p className="leading-relaxed">{SITE_CONFIG.address}</p>
+              <a
+                href={SITE_CONFIG.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block space-y-0.5 leading-relaxed transition-colors hover:text-sand"
+              >
+                {SITE_CONFIG.addressLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p className="pt-1 text-xs text-sand/90">
+                  {SITE_CONFIG.landmark}
+                </p>
+              </a>
               <p>
                 <a
                   href={SITE_CONFIG.phoneHref}
@@ -76,16 +88,6 @@ export default function Footer() {
                   className="transition-colors hover:text-sand"
                 >
                   {SITE_CONFIG.email}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={SITE_CONFIG.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-sand"
-                >
-                  {SITE_CONFIG.website}
                 </a>
               </p>
             </div>

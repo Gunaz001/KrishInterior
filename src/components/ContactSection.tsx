@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Globe,
   Mail,
   MapPin,
   Phone,
@@ -161,28 +160,14 @@ export default function ContactSection() {
                   <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-stone">
                     Studio Address
                   </p>
-                  <p className="mt-1 text-sm font-light leading-relaxed text-charcoal/85 sm:text-base">
-                    {SITE_CONFIG.address}
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href={SITE_CONFIG.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start gap-4 text-charcoal transition-colors hover:text-bronze"
-              >
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border border-charcoal/15 transition-colors group-hover:border-bronze group-hover:bg-bronze group-hover:text-ivory">
-                  <Globe className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-stone">
-                    Website
-                  </p>
-                  <p className="mt-1 text-base font-medium">
-                    {SITE_CONFIG.website}
-                  </p>
+                  <div className="mt-1 space-y-0.5 text-sm font-light leading-relaxed text-charcoal/85 sm:text-base">
+                    {SITE_CONFIG.addressLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                    <p className="pt-1 text-xs font-normal text-bronze sm:text-sm">
+                      {SITE_CONFIG.landmark}
+                    </p>
+                  </div>
                 </div>
               </a>
             </div>
