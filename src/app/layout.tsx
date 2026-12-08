@@ -25,6 +25,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://krishinteriors.in"),
+  alternates: {
+    canonical: "https://krishinteriors.in/",
+  },
   title: {
     default: "KRISH INTERIOR & DESIGNER | Luxury Interior Design & Modular Kitchens in Chennai",
     template: "%s | KRISH INTERIOR & DESIGNER",
